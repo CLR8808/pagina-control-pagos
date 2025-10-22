@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ControlPagos | Gestor de Pagos</title>
+    <link rel="stylesheet" href="estilos/asistencia.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="encabezado-control">
+        <div class="contenedor-principal">
+            <div class="logo-titulo">
+                <i class="fas fa-chart-line"></i>
+                <h1>ControlPagos</h1>
+            </div>
+            <p>Sistema Profesional de Gestión de Pagos</p>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+        <!-- Resumen de estadísticas -->
+        <div class="resumen-estadisticas">
+            <div class="tarjeta-estadistica">
+                <div class="icono-estadistica">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="numero-estadistica" id="total-invitados">0</div>
+                <div class="etiqueta-estadistica">Total de Clientes</div>
+            </div>
+            <div class="tarjeta-estadistica">
+                <div class="icono-estadistica">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="numero-estadistica" id="confirmados">0</div>
+                <div class="etiqueta-estadistica">Clientes Activos</div>
+            </div>
+            <div class="tarjeta-estadistica">
+                <div class="icono-estadistica">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <div class="numero-estadistica" id="pagados-completos">0</div>
+                <div class="etiqueta-estadistica">Pagos Completados</div>
+            </div>
+            <div class="tarjeta-estadistica">
+                <div class="icono-estadistica">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="numero-estadistica" id="monto-recaudado">$0</div>
+                <div class="etiqueta-estadistica">Total Recaudado</div>
+            </div>
+        </div>
+
+        <!-- Controles de la tabla -->
+        <div class="controles-tabla">
+            <div class="busqueda">
+                <div class="grupo-busqueda">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="campo-busqueda" id="buscar-invitado" placeholder="Buscar cliente...">
+                </div>
+                <select class="campo-busqueda" id="filtrar-estado">
+                    <option value="todos">Todos los estados</option>
+                    <option value="confirmado">Clientes Activos</option>
+                    <option value="pendiente">Pendientes</option>
+                    <option value="pagado">Pagos Completos</option>
+                </select>
+            </div>
+            <button class="boton-agregar" id="agregar-invitado">
+                <i class="fas fa-plus-circle"></i>
+                Nuevo Cliente
+            </button>
+        </div>
+
+        <!-- Tabla de asistencia -->
+        <div class="tabla-asistencia">
+            <div class="tabla-cabecera">
+                <div>Cliente</div>
+                <div>Estado</div>
+                <div>Estado de Pago</div>
+                <div>Monto Pagado</div>
+                <div>Acciones</div>
+            </div>
+            
+            <div id="lista-invitados">
+                <!-- Los clientes se cargarán dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL PARA AGREGAR/EDITAR CLIENTE -->
+    <div id="modal-invitado" class="modal" style="display: none;">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h2 id="modal-titulo">Nuevo Cliente</h2>
+                <button class="cerrar-modal" id="cancelar-invitado">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="form-invitado">
+                <div class="campo-formulario">
+                    <label for="nombre-invitado">Nombre del cliente:</label>
+                    <input type="text" id="nombre-invitado" required>
+                </div>
+                <div class="campo-formulario">
+                    <label for="personas-invitado">Número de servicios:</label>
+                    <input type="number" id="personas-invitado" min="1" required>
+                </div>
+                <div class="campo-formulario">
+                    <label for="asistencia-invitado">Estado del cliente:</label>
+                    <select id="asistencia-invitado" required>
+                        <option value="Confirmada">Activo</option>
+                        <option value="Pendiente">Inactivo</option>
+                    </select>
+                </div>
+                <div class="campo-formulario">
+                    <label for="estado-pago-invitado">Estado de pago:</label>
+                    <select id="estado-pago-invitado" required>
+                        <option value="Pagado">Completado</option>
+                        <option value="Parcial">Parcial</option>
+                        <option value="Pendiente">Pendiente</option>
+                    </select>
+                </div>
+                <div class="campo-formulario">
+                    <label for="monto-pagado-invitado">Monto pagado ($ MXN):</label>
+                    <input type="number" id="monto-pagado-invitado" min="0" required>
+                </div>
+                <div class="botones-modal">
+                    <button type="button" id="cancelar-invitado" class="boton-cancelar">
+                        <i class="fas fa-times"></i>
+                        Cancelar
+                    </button>
+                    <button type="submit" class="boton-guardar">
+                        <i class="fas fa-save"></i>
+                        Guardar Cliente
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CONTRASEÑA -->
+    <div id="modal-contrasena" class="modal" style="display: none;">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h2>Verificación de Seguridad</h2>
+                <button class="cerrar-modal" id="cancelar-contrasena">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="campo-formulario">
+                <label for="contrasena-input">Contraseña de administrador:</label>
+                <input type="password" id="contrasena-input" required>
+            </div>
+            <div class="botones-modal">
+                <button type="button" id="cancelar-contrasena" class="boton-cancelar">
+                    <i class="fas fa-times"></i>
+                    Cancelar
+                </button>
+                <button type="button" id="verificar-contrasena" class="boton-guardar">
+                    <i class="fas fa-shield-alt"></i>
+                    Verificar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/asistencia.js"></script>
+</body>
+</html>
